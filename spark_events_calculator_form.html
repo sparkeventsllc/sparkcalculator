@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spark Events Calculator Form</title>
+  <style>
+    body {font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background: #111; color: #fff; margin: 0; padding: 24px;}
+    .wrap {max-width: 960px; margin: 0 auto;}
+    h1 {font-size: 28px; margin: 0 0 8px;}
+    p.sub {opacity: 0.85; margin: 0 0 24px;}
+    .grid {display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;}
+    .card {background: #1f1f1f; border: 1px solid #333; border-radius: 12px; padding: 16px;}
+    label {font-size: 13px; color: #bbb; display: block; margin-bottom: 6px;}
+    input, select {width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #333; background: #0f0f0f; color: #fff;}
+    input[readonly] {opacity: 0.8; background: #161616;}
+    .actions {margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;}
+    button {padding: 12px 16px; border-radius: 10px; border: 0; cursor: pointer; background: #ff6b35; color: #fff; font-weight: 600;}
+    .note {font-size: 13px; color: #aaa; margin-top: 8px;}
+    .ok {color: #7cf376;}
+    .err {color: #ff7b7b;}
+    .section-title {font-weight: 700; color: #ff8c5a; margin: 24px 0 8px;}
+    .muted {color: #cfcfcf;}
+    .small {font-size: 12px;}
+    .row {display: grid; grid-template-columns: 1fr 1fr; gap: 12px;}
+    @media (max-width: 640px){ .row {grid-template-columns: 1fr;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Spark Events Calculator Form</h1>
+    <p class="sub">Client inputs on top. Computed results below. On submit everything is posted to your n8n webhook.</p>
+
+    <div class="section-title">Event Summary</div>
+    <div class="grid">
+      <div class="card">
+        <label for="guests">Number of Guests</label>
+        <input id="guests" name="guests" type="number" min="0" step="1" required>
+      </div>
+      <div class="card">
+        <label for="hours">Event Duration Hours</label>
+        <input id="hours" name="hours" type="number" min="0" step="0.5" required>
+      </div>
+      <div class="card">
+        <label for="beverageType">Primary Beverage</label>
+        <select id="beverageType" name="beverageType" required>
+          <option value="" disabled selected>Select</option>
+          <option value="beer">beer</option>
+          <option value="wine">wine</option>
+          <option value="liquor">liquor</option>
+          <option value="champagne">champagne</option>
+          <option value="mixed">mixed</option>
+          <option value="non_alcoholic">non_alcoholic</option>
+        </select>
+      </div>
+      <div class="card">
+        <label for="totalDrinksTarget">Total Drinks Target servings</label>
+        <input id="totalDrinksTarget" name="totalDrinksTarget" type="number" readonly>
+        <div class="note small">Populate with your own logic or leave blank</div>
+      </div>
+    </div>
+
+    <div class="section-title">Alcohol Requirements</div>
+    <div class="grid">
+      <div class="card">
+        <label for="beer_bottles">Beer Bottled bottles</label>
+        <input id="beer_bottles" name="beer_bottles" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="beer_kegs">Beer Kegs kegs</label>
+        <input id="beer_kegs" name="beer_kegs" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="wine_bottles">Wine bottles</label>
+        <input id="wine_bottles" name="wine_bottles" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="liquor_bottles">Liquor bottles</label>
+        <input id="liquor_bottles" name="liquor_bottles" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="champagne_bottles">Champagne bottles</label>
+        <input id="champagne_bottles" name="champagne_bottles" type="number" readonly>
+      </div>
+    </div>
+
+    <div class="section-title">Mixers and Soft Drinks</div>
+    <div class="grid">
+      <div class="card">
+        <label for="soda_2L">Soda two liter bottles</label>
+        <input id="soda_2L" name="soda_2L" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="tonic_liters">Tonic Water liters</label>
+        <input id="tonic_liters" name="tonic_liters" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="club_soda_liters">Club Soda liters</label>
+        <input id="club_soda_liters" name="club_soda_liters" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="cranberry_bottles">Cranberry Juice bottles</label>
+        <input id="cranberry_bottles" name="cranberry_bottles" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="orange_bottles">Orange Juice bottles</label>
+        <input id="orange_bottles" name="orange_bottles" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="water_bottles">Water bottles</label>
+        <input id="water_bottles" name="water_bottles" type="number" readonly>
+      </div>
+    </div>
+
+    <div class="section-title">Ice Requirements</div>
+    <div class="grid">
+      <div class="card">
+        <label for="ice_total_lbs">Total Ice Needed lbs</label>
+        <input id="ice_total_lbs" name="ice_total_lbs" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="ice_bags_10lb">Standard Bags ten lbs</label>
+        <input id="ice_bags_10lb" name="ice_bags_10lb" type="number" readonly>
+      </div>
+    </div>
+
+    <div class="section-title">Supplies and Disposables</div>
+    <div class="grid">
+      <div class="card">
+        <label for="cups_plastic">Cups plastic</label>
+        <input id="cups_plastic" name="cups_plastic" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="wine_glasses">Wine Glasses</label>
+        <input id="wine_glasses" name="wine_glasses" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="cocktail_napkins">Cocktail Napkins</label>
+        <input id="cocktail_napkins" name="cocktail_napkins" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="straws">Straws</label>
+        <input id="straws" name="straws" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="bottle_openers">Bottle Openers</label>
+        <input id="bottle_openers" name="bottle_openers" type="number" readonly>
+      </div>
+      <div class="card">
+        <label for="corkscrews">Corkscrews</label>
+        <input id="corkscrews" name="corkscrews" type="number" readonly>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="submitBtn" type="button">Submit to n8n</button>
+      <span id="status" class="note"></span>
+    </div>
+
+    <p class="note">Replace WEBHOOK_URL in the script below with your n8n webhook url.</p>
+  </div>
+
+  <script>
+    // Replace this with your real n8n webhook URL
+    const WEBHOOK_URL = "https://YOUR_N8N_HOST/webhook/SparkEventsCalculator";
+
+    function ceil(n){ return Math.ceil(Number(n || 0)); }
+
+    function compute(){
+      const guests = Number(document.getElementById("guests").value || 0);
+      const hours = Number(document.getElementById("hours").value || 0);
+
+      document.getElementById("beer_bottles").value      = ceil(guests * hours * 0.4);
+      document.getElementById("beer_kegs").value         = ceil((guests * hours * 0.4) / 165);
+      document.getElementById("wine_bottles").value      = ceil(guests * hours * 0.3 / 5);
+      document.getElementById("liquor_bottles").value    = ceil(guests * hours * 0.2 / 16);
+      document.getElementById("champagne_bottles").value = ceil(guests / 6);
+
+      document.getElementById("soda_2L").value           = ceil(guests * hours * 0.5 / 8);
+      document.getElementById("tonic_liters").value      = ceil(guests * 0.3 / 4);
+      document.getElementById("club_soda_liters").value  = ceil(guests * 0.3 / 4);
+      document.getElementById("cranberry_bottles").value = ceil(guests * 0.2 / 8);
+      document.getElementById("orange_bottles").value    = ceil(guests * 0.2 / 8);
+      document.getElementById("water_bottles").value     = ceil(guests * hours * 0.5);
+
+      document.getElementById("ice_total_lbs").value     = ceil(guests * 1.5);
+      document.getElementById("ice_bags_10lb").value     = ceil(guests * 1.5 / 10);
+
+      document.getElementById("cups_plastic").value      = Math.round(guests * 3);
+      document.getElementById("wine_glasses").value      = ceil(guests * 0.6);
+      document.getElementById("cocktail_napkins").value  = Math.round(guests * 4);
+      document.getElementById("straws").value            = Math.round(guests * 2);
+      document.getElementById("bottle_openers").value    = ceil(guests / 25);
+      document.getElementById("corkscrews").value        = ceil(guests / 30);
+    }
+
+    function collect(){
+      const fields = [
+        "guests","hours","beverageType","totalDrinksTarget",
+        "beer_bottles","beer_kegs","wine_bottles","liquor_bottles","champagne_bottles",
+        "soda_2L","tonic_liters","club_soda_liters","cranberry_bottles","orange_bottles","water_bottles",
+        "ice_total_lbs","ice_bags_10lb",
+        "cups_plastic","wine_glasses","cocktail_napkins","straws","bottle_openers","corkscrews"
+      ];
+      const data = {};
+      for(const id of fields){
+        const el = document.getElementById(id);
+        data[id] = el ? el.value : null;
+      }
+      return data;
+    }
+
+    function prefillFromQuery(){
+      const params = new URLSearchParams(location.search);
+      ["guests","hours","beverageType","totalDrinksTarget"].forEach(key=>{
+        if(params.has(key)){
+          const el = document.getElementById(key);
+          if(el){ el.value = params.get(key); }
+        }
+      });
+      compute();
+    }
+
+    document.getElementById("guests").addEventListener("input", compute);
+    document.getElementById("hours").addEventListener("input", compute);
+    document.getElementById("beverageType").addEventListener("change", compute);
+    window.addEventListener("load", prefillFromQuery);
+
+    document.getElementById("submitBtn").addEventListener("click", async () => {
+      const status = document.getElementById("status");
+      status.textContent = "Submitting...";
+      try{
+        const payload = collect();
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok) throw new Error("HTTP " + res.status);
+        status.textContent = "Sent to n8n";
+        status.className = "note ok";
+      }catch(err){
+        status.textContent = "Error " + err.message;
+        status.className = "note err";
+      }
+    });
+  </script>
+</body>
+</html>
